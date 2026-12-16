@@ -35,7 +35,7 @@ export function renderHome() {
     <section class="home-view">
       <div class="hero">
         <h1>Entra al Mansoul y viaja por el tiempo y el espacio</h1>
-        <p>Elige un personaje y conversa con él usando Google Gemini AI.</p>
+        <p>Selecciona un personaje y luego clica "chat" para conversar con él usando Google Gemini AI.</p>
         <div class="hero-actions">
           <button type="button" id="start-chat-btn" class="btn-primary">Empezar a chatear</button>
           <a href="/about" data-link class="btn-secondary">Acerca del proyecto</a>

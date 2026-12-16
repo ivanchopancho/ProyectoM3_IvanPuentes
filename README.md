@@ -47,3 +47,12 @@ mansoucial/
 3. Al enviar un mensaje, `chat.js` guarda el turno del usuario con `addMessage(characterId, 'user', text)`, transforma el historial con `toGeminiContents(history)` y realiza un `POST` a `/api/chat` con `{ characterId, systemPrompt, contents }`.
 4. `api/chat.js` consulta a Gemini con `maxOutputTokens` configurado para evitar cortes y retorna el texto generado.
 5. `chat.js` persiste la respuesta con `addMessage(characterId, 'model', replyText)` y actualiza el DOM.
+
+## Mejoras futuras (Roadmap)
+
+1. **Salas en tiempo real con WebSockets (humanos + personajes de IA):**
+   - Incorporar comunicación bidireccional mediante WebSockets (o servicios _realtime_ compatibles con arquitectura serverless) para crear salas compartidas donde múltiples usuarios conversen en vivo entre sí mientras uno o varios personajes de IA intervienen de forma contextual en la misma sala.
+   - Migrar la persistencia de sesiones compartidas desde `localStorage` hacia una base de datos en la nube para sincronizar el historial de sala entre participantes.
+2. **Salas de juego y experiencias narrativas interactivas (estilo D&D):**
+   - Diseñar _rooms_ temáticas para aventuras conversacionales de texto y rol de mesa asistidas por IA (actuando como _Dungeon Master_ o personajes no jugadores).
+   - Integrar mecánicas estructuradas dentro del flujo del chat: fichas de personaje con atributos (Carisma, Destreza, Fuerza, Inteligencia), tiradas de dados (`d20`, modificadores y chequeos de habilidad) resueltas de forma determinista en el código y enviadas al contexto del modelo para que la narrativa reaccione al éxito o fallo de cada tirada, además de mini-juegos cooperativos por turnos.
