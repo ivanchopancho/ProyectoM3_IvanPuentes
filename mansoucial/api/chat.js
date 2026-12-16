@@ -20,7 +20,7 @@ export default async function handler(req, res) {
             config: {
                 systemInstruction: systemInstruction,
                 temperature: 0.8,
-                maxOutputTokens: 300, // Mantiene respuestas cortas tipo chat
+                maxOutputTokens: 1024, // Mantiene respuestas cortas tipo chat
             }
         });
 
