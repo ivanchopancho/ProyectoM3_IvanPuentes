@@ -3,12 +3,12 @@ import { getSelectedCharacterId, setSelectedCharacterId, hasSavedHistory } from 
 import { navigateTo } from '../router.js';
 
 export function renderHome() {
-    const selectedId = getSelectedCharacterId();
-    const cardsHtml = Object.values(CHARACTERS)
-        .map((char) => {
-            const isSelected = char.id === selectedId;
-            const saved = hasSavedHistory(char.id);
-            return `
+  const selectedId = getSelectedCharacterId();
+  const cardsHtml = Object.values(CHARACTERS)
+    .map((char) => {
+      const isSelected = char.id === selectedId;
+      const saved = hasSavedHistory(char.id);
+      return `
         <article class="char-card ${isSelected ? 'selected' : ''}" data-char-id="${char.id}">
           <div class="char-card-header">
             <span class="avatar">${char.avatar}</span>
@@ -28,13 +28,13 @@ export function renderHome() {
           </div>
         </article>
       `;
-        })
-        .join('');
+    })
+    .join('');
 
-    return `
+  return `
     <section class="home-view">
       <div class="hero">
-        <h1>Chatea con Personajes Ficticios</h1>
+        <h1>Entra al Mansoul y viaja por el tiempo y el espacio</h1>
         <p>Elige un personaje y conversa con él usando Google Gemini AI.</p>
         <div class="hero-actions">
           <button type="button" id="start-chat-btn" class="btn-primary">Empezar a chatear</button>
@@ -50,27 +50,27 @@ export function renderHome() {
 }
 
 export function mountHomeEvents() {
-    const grid = document.getElementById('character-grid');
-    const startBtn = document.getElementById('start-chat-btn');
+  const grid = document.getElementById('character-grid');
+  const startBtn = document.getElementById('start-chat-btn');
 
-    if (grid) {
-        grid.addEventListener('click', (e) => {
-            const btn = e.target.closest('[data-select-id]');
-            if (!btn) return;
+  if (grid) {
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-select-id]');
+      if (!btn) return;
 
-            const charId = btn.getAttribute('data-select-id');
-            setSelectedCharacterId(charId);
+      const charId = btn.getAttribute('data-select-id');
+      setSelectedCharacterId(charId);
 
-            grid.querySelectorAll('.char-card').forEach((card) => {
-                const active = card.getAttribute('data-char-id') === charId;
-                card.classList.toggle('selected', active);
-                const selectBtn = card.querySelector('.btn-select-char');
-                if (selectBtn) selectBtn.textContent = active ? 'Seleccionado' : 'Elegir personaje';
-            });
-        });
-    }
+      grid.querySelectorAll('.char-card').forEach((card) => {
+        const active = card.getAttribute('data-char-id') === charId;
+        card.classList.toggle('selected', active);
+        const selectBtn = card.querySelector('.btn-select-char');
+        if (selectBtn) selectBtn.textContent = active ? 'Seleccionado' : 'Elegir personaje';
+      });
+    });
+  }
 
-    if (startBtn) {
-        startBtn.addEventListener('click', () => navigateTo('/chat'));
-    }
+  if (startBtn) {
+    startBtn.addEventListener('click', () => navigateTo('/chat'));
+  }
 }
