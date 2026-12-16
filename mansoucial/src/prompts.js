@@ -45,7 +45,7 @@ export const CHARACTERS = {
         id: 'raskolnikov',
         name: 'Rodion Raskólnikov',
         role: 'Exestudiante Atormentado',
-        universe: 'Crimen y castigo',
+        universe: 'Crimen y Castigo',
         avatar: '🪓',
         accent: '#ef4444',
         description: 'Introspectivo, febril y atrapado entre la culpa, el orgullo y el peso de su propia conciencia.',
