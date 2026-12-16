@@ -67,6 +67,32 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
+.brand-link,
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.55rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.brand-link:hover,
+.nav-brand:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
 .nav-links {
   display: flex;
   flex-wrap: wrap;
@@ -148,6 +174,7 @@ button:active,
 
 /* Vista Home y Hero */
 .home-view {
+  width: 100%;
   padding: 1.25rem 1rem 2.5rem;
   display: flex;
   flex-direction: column;
@@ -300,8 +327,66 @@ button:active,
   display: flex;
   flex-direction: column;
   height: calc(100dvh - 58px);
-  padding: 0.75rem 1rem;
+  width: 100%;
+  padding: 1rem 1rem 1.15rem;
+  gap: 0.85rem;
+}
+
+.chat-header,
+.chat-toolbar {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
   gap: 0.75rem;
+  padding: 0.8rem 0.95rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+}
+
+.chat-header-info,
+.chat-character-info {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.chat-header-meta,
+.chat-character-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  min-width: 0;
+}
+
+.chat-header-meta h2,
+.chat-header-meta h1,
+.chat-character-meta h2 {
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.chat-header-actions,
+.chat-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  width: 100%;
+}
+
+.chat-header-actions button,
+.chat-header-actions a,
+.chat-actions button,
+.chat-actions a {
+  width: 100%;
+  min-height: 2.35rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  justify-content: center;
 }
 
 .messages-list {
@@ -309,8 +394,8 @@ button:active,
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding-right: 0.25rem;
+  gap: 0.85rem;
+  padding: 0.25rem 0.35rem 0.25rem 0.1rem;
 }
 
 .message {
@@ -413,115 +498,6 @@ button:active,
   border-color: var(--primary);
 }
 
-/* Breakpoint 2: Tablet (>= 768px) */
-@media (min-width: 768px) {
-  .home-view {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 1.75rem 1.25rem 3rem;
-  }
-
-  .hero {
-    padding: 1.75rem;
-  }
-
-  .hero h1 {
-    font-size: 1.9rem;
-  }
-
-  .character-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .chat-view {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 1rem;
-  }
-
-  .message {
-    max-width: 75%;
-  }
-}
-
-/* Breakpoint 3: Desktop (>= 1024px) */
-@media (min-width: 1024px) {
-  .home-view {
-    max-width: 1080px;
-  }
-
-  .character-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .chat-view {
-    max-width: 900px;
-  }
-
-  .message {
-    max-width: 65%;
-  }
-}
-
-/* Marca / enlace principal a /home en la navbar */
-.brand-link,
-.nav-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--text);
-  text-decoration: none;
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  padding: 0.35rem 0.65rem;
-  border-radius: 0.55rem;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  transition:
-    border-color 0.15s ease,
-    color 0.15s ease,
-    background-color 0.15s ease;
-}
-
-.brand-link:hover,
-.nav-brand:hover {
-  color: var(--primary);
-  border-color: var(--primary);
-}
-
-/* Chat Mobile-First con mejor margen y respiro */
-.chat-view {
-  display: flex;
-  flex-direction: column;
-  height: calc(100dvh - 58px);
-  width: 100%;
-  padding: 1rem 1rem 1.15rem;
-  gap: 0.85rem;
-}
-
-.chat-header,
-.chat-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
-  padding: 0.75rem 0.9rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
-}
-
-.messages-list {
-  flex: 1;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  padding: 0.25rem 0.35rem 0.25rem 0.1rem;
-}
-
 /* Vista About con márgenes cómodos y lectura limpia */
 .about-view,
 section[data-view="about"],
@@ -573,11 +549,48 @@ section[data-view="about"] ol {
   gap: 0.45rem;
 }
 
+@media (min-width: 640px) {
+  .chat-header,
+  .chat-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+  }
+
+  .chat-header-actions,
+  .chat-actions {
+    width: auto;
+    grid-template-columns: repeat(2, minmax(8.75rem, 1fr));
+  }
+}
+
+/* Breakpoint 2: Tablet (>= 768px) */
 @media (min-width: 768px) {
+  .home-view {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1.75rem 1.25rem 3rem;
+  }
+
+  .hero {
+    padding: 1.75rem;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .character-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .chat-view {
     max-width: 740px;
     margin: 0 auto;
     padding: 1.25rem 1.25rem 1.4rem;
+  }
+
+  .message {
+    max-width: 75%;
   }
 
   .about-view,
@@ -596,9 +609,22 @@ section[data-view="about"] ol {
   }
 }
 
+/* Breakpoint 3: Desktop (>= 1024px) */
 @media (min-width: 1024px) {
+  .home-view {
+    max-width: 1080px;
+  }
+
+  .character-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   .chat-view {
     max-width: 920px;
+  }
+
+  .message {
+    max-width: 65%;
   }
 
   .about-view,
